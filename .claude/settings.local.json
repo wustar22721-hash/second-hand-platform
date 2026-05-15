@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm \"E:/idea/ideaworkplace/Secondhand marketplace/src/Main.java\")",
+      "Bash(rm \"E:/idea/ideaworkplace/Secondhand marketplace/Secondhand marketplace.iml\")",
+      "Bash(mvn compile *)",
+      "Bash(where mvn *)",
+      "Read(//c/Program Files/**)",
+      "Read(//c//**)",
+      "Bash(export JAVA_HOME=\"E:/jdk\")",
+      "Bash(/c/Users/22721/.m2/wrapper/dists/apache-maven-3.9.9-bin/4nf9hui3q3djbarqar9g711ggc/apache-maven-3.9.9/bin/mvn compile *)",
+      "Bash(/c/Users/22721/.m2/wrapper/dists/apache-maven-3.9.9-bin/4nf9hui3q3djbarqar9g711ggc/apache-maven-3.9.9/bin/mvn clean *)"
+    ]
+  }
+}

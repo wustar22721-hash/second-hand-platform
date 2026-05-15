@@ -1,0 +1,73 @@
+# ==================== 开发环境配置 ====================
+
+spring:
+  # ---------- MySQL ----------
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3307/second_hand?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root123
+
+  # ---------- Redis ----------
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: redis123
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: 3000ms
+
+  # ---------- RabbitMQ ----------
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 2000ms
+
+# ==================== MinIO ====================
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: second-hand
+
+  # ---------- Elasticsearch ----------
+  elasticsearch:
+    uris: http://localhost:9200
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+# ---------- MyBatis-Plus SQL 慢查询 ----------
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+    # 可选：使用自定义慢 SQL 拦截器
+
+# ==================== 日志 ====================
+logging:
+  level:
+    com.secondhand: debug
+    org.springframework.security: info
+    # MyBatis SQL 日志
+    com.secondhand.module.order.mapper: debug
+    com.secondhand.module.product.mapper: debug
+    com.secondhand.module.user.mapper: debug
+    com.secondhand.module.message.mapper: debug
+    com.secondhand.admin.mapper: debug
+    # 开启慢 SQL 监控（通过 Actuator metrics）
+    com.zaxxer.hikari: debug

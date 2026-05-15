@@ -1,0 +1,47 @@
+# ==================== 生产环境配置 ====================
+# 启动: java -jar app.jar --spring.profiles.active=prod
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/second_hand}
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASS:root123}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASS:redis123}
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:admin}
+    password: ${RABBITMQ_PASS:admin123}
+
+  elasticsearch:
+    uris: ${ES_URIS:http://localhost:9200}
+
+  # ---------- 关闭 Swagger / Knife4j ----------
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+knife4j:
+  enable: false
+
+# ---------- MinIO ----------
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_USER:minioadmin}
+  secret-key: ${MINIO_PASS:minioadmin}
+  bucket-name: second-hand
+
+# ---------- 日志（生产调低级别） ----------
+logging:
+  level:
+    com.secondhand: info
+    root: warn
